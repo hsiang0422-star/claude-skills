@@ -1,0 +1,4 @@
+interface:
+  display_name: "浮水印安全檢查與清理"
+  short_description: "在本機檢查與清理指定浮水印及文字異常，完整保留原始文件與來源資訊"
+  default_prompt: "使用 $watermarks-remover-safe 檢查我有權處理的檔案，先報告再決定是否清理。"
