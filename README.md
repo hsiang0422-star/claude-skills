@@ -6,6 +6,7 @@
 
 | 技能 | 用途 | 來源 |
 | --- | --- | --- |
+| [codegraph](./codegraph) | 本機程式碼關聯、呼叫鏈與變更影響分析；安全操作技能，需另有經核准的 CodeGraph CLI／MCP | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph)，MIT，見 `codegraph/LICENSE` |
 | [hallmark](./hallmark) | 網站與新頁面設計技能，讓成品看起來經過設計，而不是 AI 生成的樣子 | [nutlope/hallmark](https://github.com/nutlope/hallmark)，授權見 `hallmark/LICENSE` |
 | [handraw-style](./handraw-style) | 手繪風格技能套件，包含 365 種畫風、排版圖型與配色，以及 23 個子技能 | [yang0/handraw-style](https://github.com/yang0/handraw-style)，MIT 授權（附署名要求），見 `handraw-style/LICENSE` |
 | [speak-human-tw](./speak-human-tw) | 繁體中文去 AI 味改寫技能：抓出 AI 寫作痕跡、校正中國用語與半形標點，改寫成像真人寫的文字 | [Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)，MIT 授權，見 `speak-human-tw/LICENSE` |
