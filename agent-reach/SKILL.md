@@ -13,6 +13,13 @@ metadata:
   version: "1.6.1"
 ---
 
+## 來源與更新安全規則（2026-12-25）
+
+- 本技能原始說明版仍為 1.6.1；官方已發布 1.6.3（https://github.com/Panniantong/Agent-Reach/releases/tag/v1.6.3）。不得只修改版本欄就聲稱已更新執行程式：須審閱差異、固定官方 release 檔案、核對雜湊與渠道依賴、隔離測試後才升級與更新技能。
+- 官方安裝說明明確排除 PyPI 同名包：https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md ；供應鏈問題 https://github.com/Panniantong/Agent-Reach/issues/547 。禁止 `pip install agent-reach`；不得直接執行未核對的 `latest` URL 或自動安裝第三方渠道。
+- 不讀取、複製或輸出 Chrome 登入狀態、Cookie 或金鑰；不讓專用瀏覽器承接校務帳號。公開資料唯讀優先。更新前保留設定與回退路徑，先行測試，不自動登入。
+
+
 # Agent Reach
 
 一个命令读所有平台：`agent-reach`。只读，默认输出一行 JSON。
@@ -56,7 +63,7 @@ agent-reach read <链接>                   # 按链接自动选渠道
 
 所有浏览器渠道共用一个专用浏览器（优先 CloakBrowser，装不上时用本机 Chrome），默认无头不弹窗，闲置 10 分钟自动关闭，下次调用自动重开。可以并行调用（包括子代理同时查）：同一平台最多同时 2 条，所有平台合计 4 条，多出来的自动排队；同一平台的两次搜索之间至少隔 10 秒。
 
-第一次用某个网站时，如果用户的 Chrome 已连接 OpenCLI 扩展，程序会把该站登录自动复制一次到专用浏览器，之后一直复用；只复制该站，不动原浏览器。登录失效或没有可复制的来源时，才请用户本人 `agent-reach login <渠道>`。刷新、选来源、退出等细节见 [会话与专用浏览器](references/sessions.md)：用户要登录、退出、换账号，或遇到 `NEED_LOGIN` 时读它。
+禁止自动复制原浏览器登录态或 Cookie 到专用浏览器；若隔離的公開內容渠道不能使用，停止並回報。登录失效或没有可复制的来源时，才请用户本人 `agent-reach login <渠道>`。刷新、选来源、退出等细节见 [会话与专用浏览器](references/sessions.md)：用户要登录、退出、换账号，或遇到 `NEED_LOGIN` 时读它。
 
 ## 平台注意
 
