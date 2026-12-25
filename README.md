@@ -180,3 +180,17 @@ cd ~/claude-skills && git pull && cp -R meeting-signin ~/.codex/skills/
 以下是他人整理的技能清單，本儲存庫不複製其內容，只提供連結供查找：
 
 - [ammosu/awesome-claude-skills-zh-tw](https://github.com/ammosu/awesome-claude-skills-zh-tw)：繁體中文版的 Claude 技能清單，授權為 Apache-2.0。清單中各技能可能有不同授權，安裝前請檢查各技能資料夾的授權資訊。
+
+
+## 技能安全巡檢（2026-12-25）
+
+- 初次盤點 92 個本庫技能目錄，至少 24 個明確上游來源；此為清單盤點，不代表全數版本或相依套件已稽核。
+- OmniRoute：官方 v3.8.56 是當前更新候選；CVE-2026-149132、CVE-2026-116634、CVE-2026-118984 涉舊版。所有 `cli-*`、`omni-*` 技能必須先核對實際版本與最新公告，保持登入及 API 驗證，禁止關閉驗證或未經核准的遠端通道、憑證處理。參考 [官方安全公告](https://github.com/cheaper-inference/OmniRoute/security/advisories)。
+- Windows-MCP：CVE-2026-48989，修補門檻 0.7.5，官方最新版候選 0.9.1；只允許已稽核的 stdio 隔離測試，不使用 HTTP/SSE。 [公告](https://github.com/advisories/GHSA-vrxg-gm77-7q5g)。
+- Paperclip：官方 v2026.1221.0 是更新候選；已揭露 CVE-2026-41208、CVE-2026-119713、CVE-2026-77087 等，拒絕未經核實的 local_trusted、校務憑證或公開部署。 [安全公告](https://github.com/paperclipai/paperclip/security/advisories)。
+- Agent Reach：庫內技能說明仍標示 1.6.1；官方 1.6.3 是更新候選，僅官方 GitHub release，禁止 PyPI 同名套件，待完整差異/依賴及隔離測試。 [官方安裝文件](https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md)。
+- MoneyPrinterTurbo：已公布漏洞及修補版本尚需核對，暫停未經驗證的安裝/更新/啟動腳本。 [上游修補追蹤](https://github.com/harry0703/MoneyPrinterTurbo/issues/1907)。
+- Video-shotcraft：本庫與 Codex 同名 template 目前 Remotion 4.0.484，高於 CVE-2026-30120 / CVE-2026-30121 的修補門檻 4.0.410；其他依賴仍需稽核。
+- HyperFrames：官方 v0.10.69 是更新候選，未確認本機版本與全部依賴前不自動升級。
+
+以上安全使用規則已更新部分技能說明；**尚未確認或升級使用者實體電腦上執行的程式**。新增正式版本須重新檢查安全公告、版本與雜湊、授權、相容性、隔離測試及備份再升級；未確認的技能繼續巡檢，不得將原本安全限制視為可放寬。
