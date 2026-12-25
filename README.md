@@ -6,7 +6,7 @@
 
 | 技能 | 用途 | 來源 |
 | --- | --- | --- |
-| [markitdown-safe](./markitdown-safe) | DOCX/XLSX 離線轉 Markdown；Linux 網路封鎖、PDF 與外掛停用，保留來源 | [Microsoft MarkItDown](https://github.com/microsoft/markitdown)，MIT；獨立安全包裝 |
+| [markitdown-safe](./markitdown-safe) | DOCX/XLSX/PDF 離線轉 Markdown；Linux 網路封鎖、PDF 獨立限額模式、外掛停用，保留來源 | [Microsoft MarkItDown](https://github.com/microsoft/markitdown)，MIT；獨立安全包裝 |
 | [codegraph](./codegraph) | 本機程式碼關聯、呼叫鏈與變更影響分析；安全操作技能，需另有經核准的 CodeGraph CLI／MCP | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph)，MIT，見 `codegraph/LICENSE` |
 | [hallmark](./hallmark) | 網站與新頁面設計技能，讓成品看起來經過設計，而不是 AI 生成的樣子 | [nutlope/hallmark](https://github.com/nutlope/hallmark)，授權見 `hallmark/LICENSE` |
 | [handraw-style](./handraw-style) | 手繪風格技能套件，包含 365 種畫風、排版圖型與配色，以及 23 個子技能 | [yang0/handraw-style](https://github.com/yang0/handraw-style)，MIT 授權（附署名要求），見 `handraw-style/LICENSE` |
