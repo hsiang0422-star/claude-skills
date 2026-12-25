@@ -3,6 +3,13 @@ name: moneyprinterturbo
 description: 安裝、啟動、更新 MoneyPrinterTurbo（harry0703/MoneyPrinterTurbo，一鍵生成短影音：給主題自動寫腳本、配素材、配音、上字幕）。當使用者說「安裝/開啟/更新 MoneyPrinterTurbo」「一鍵生成短影音」「幫我做短影片」時使用。
 ---
 
+## 安全暫停規則（2026-12-25）
+
+- CVE-2025-7897、CVE-2025-10472 等公開公告影響舊版（至 1.2.6），涉及 API 驗證、路徑操作風險。https://github.com/advisories/GHSA-h842-f758-5xgc ；https://github.com/advisories/GHSA-2cm7-6jf8-mmc8 。上游仍有修補版本說明待核對的議題：https://github.com/harry0703/MoneyPrinterTurbo/issues/1907 。不能假定最新版本已修補。
+- 若尚未確認實際版本、修補狀態與官方 `mpt` 安裝包，暫停執行下文安裝/更新/啟動腳本；不得使用同名第三方套件。只有完整稽核、隔離測試、備份和回退方案均通過，才可升級使用。
+- 禁止對外監聽／設定隧道及自動傳送校務內容、學生照片、個資或金鑰。使用低權限測試環境。這是技能安全規則更新，未變更執行中的應用程式。
+
+
 # MoneyPrinterTurbo 安裝與使用
 
 MoneyPrinterTurbo 是開源（MIT）的 AI 短影音產生器：輸入主題 → 自動產生腳本、抓素材、配音、字幕、配樂並剪成影片。官方套件名稱為 `mpt`（PyPI 上叫 `MoneyPrinterTurbo` 的是第三方套件，不要裝）。
